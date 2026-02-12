@@ -1,0 +1,8 @@
+{
+  "@@locale": "de",
+  "appTitle": "Finanzrechner",
+  "printPdf": "Als PDF speichern",
+  "income": "Einnahmen",
+  "expenses": "Ausgaben",
+  "result": "Ergebnis"
+}

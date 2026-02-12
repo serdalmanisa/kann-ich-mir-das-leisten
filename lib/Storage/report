@@ -1,0 +1,68 @@
+import 'package:hive/hive.dart';
+
+class Report {
+  final DateTime createdAt;
+
+  // Einnahmen/Ausgaben/Flex
+  final double income;
+  final double expenses;
+  final double flex;
+
+  // Auto
+  final double carPrice;
+  final double downPayment;
+  final int months;
+  final double apr;
+
+  const Report({
+    required this.createdAt,
+    required this.income,
+    required this.expenses,
+    required this.flex,
+    required this.carPrice,
+    required this.downPayment,
+    required this.months,
+    required this.apr,
+  });
+}
+
+/// MANUELLER Adapter -> kein build_runner nötig
+class ReportAdapter extends TypeAdapter<Report> {
+  @override
+  final int typeId = 1;
+
+  @override
+  Report read(BinaryReader reader) {
+    final createdAt = DateTime.fromMillisecondsSinceEpoch(reader.readInt());
+    final income = reader.readDouble();
+    final expenses = reader.readDouble();
+    final flex = reader.readDouble();
+    final carPrice = reader.readDouble();
+    final downPayment = reader.readDouble();
+    final months = reader.readInt();
+    final apr = reader.readDouble();
+
+    return Report(
+      createdAt: createdAt,
+      income: income,
+      expenses: expenses,
+      flex: flex,
+      carPrice: carPrice,
+      downPayment: downPayment,
+      months: months,
+      apr: apr,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, Report obj) {
+    writer.writeInt(obj.createdAt.millisecondsSinceEpoch);
+    writer.writeDouble(obj.income);
+    writer.writeDouble(obj.expenses);
+    writer.writeDouble(obj.flex);
+    writer.writeDouble(obj.carPrice);
+    writer.writeDouble(obj.downPayment);
+    writer.writeInt(obj.months);
+    writer.writeDouble(obj.apr);
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "@@locale": "en",
+  "appTitle": "Finance Calculator",
+  "printPdf": "Save as PDF",
+  "income": "Income",
+  "expenses": "Expenses",
+  "result": "Result"
+}
